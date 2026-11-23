@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: idrop-relay
+    runtime: python
+    plan: free
+    rootDir: relay
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 4 app:app
+    envVars:
+      - key: IDROP_SENDER_KEY
+        sync: false
+      - key: IDROP_RECEIVER_KEY
+        sync: false
+      - key: IDROP_MAX_MB
+        value: '15'
